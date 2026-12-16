@@ -374,12 +374,24 @@ main,header,footer{position:relative;z-index:2}
 .field select:invalid{color:var(--dim)}
 .field input::placeholder{color:#6f6558}
 .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background-color:#15100b}
+.field__e{display:none;color:#e5654a;font-size:.9rem}
+.field.is-bad .field__e{display:block}
+.form__err{color:#e5654a;font-size:.98rem}
+.form .btn[disabled]{pointer-events:none;opacity:.7}
+.form.is-ok{align-content:center;justify-items:start;gap:16px;min-height:340px}
+.form.is-ok > *{animation:okin 500ms var(--ease-out) both}
+.form.is-ok > :nth-child(2){animation-delay:60ms}
+.form.is-ok > :nth-child(3){animation-delay:120ms}
+.form.is-ok h3{font-size:clamp(2.2rem,3.4vw,3rem)}
+.form.is-ok h3:focus{outline:none}
+.form.is-ok h3 + p{margin-top:0;font-size:1.15rem;max-width:34ch}
+.form__ok{width:56px;height:56px;display:grid;place-items:center;background:var(--gold);color:var(--ink)}
+.form__ok .ic{font-size:30px}
+@keyframes okin{from{opacity:0;transform:translateY(14px)}}
 .field.is-bad input,.field.is-bad select{border-color:#e5654a}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .form .btn{width:100%;margin-top:6px}
 .form__alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:.92rem;color:var(--dim)}
-.form__alt a{color:var(--muted);text-decoration-color:var(--line);text-underline-offset:3px}
-@media (hover:hover) and (pointer:fine){.form__alt a:hover{color:var(--gold)}}
 
 /* faq */
 .faq{padding:var(--section) 0}
@@ -489,12 +501,12 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   .js .split .w,.js .prints .print{transform:none;transition:opacity 300ms ease}
   .js .step::after{transform:none;transition:none}
   .board__state--com,.toggle__thumb,.board__edge{transition-duration:0ms}
-  .qa[open] .qa__a,.lb[open]{animation:none}
+  .qa[open] .qa__a,.lb[open],.form.is-ok > *{animation:none}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whatsapp-logo" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.690,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.180,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.810,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
 <canvas id="prism" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
@@ -736,14 +748,15 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
           <p class="lead" data-reveal style="--i:2">Dar o próximo passo leva menos de um minuto. <strong>Quanto mais você espera, mais venda vai para o concorrente.</strong></p>
           <ol class="mini" data-reveal style="--i:3">
             <li><div><b>Preencha o formulário</b><span>Só o básico sobre você e sua loja.</span></div></li>
-            <li><div><b>Fale com o nosso time no WhatsApp</b><span>Sua mensagem já chega pronta. É só enviar.</span></div></li>
+            <li><div><b>Nosso time chama você no WhatsApp</b><span>No número que você deixar no formulário.</span></div></li>
             <li><div><b>Agende sua sessão estratégica</b><span>45 a 60 minutos para montar o plano da sua loja.</span></div></li>
           </ol>
         </div>
         <form class="form" id="form" novalidate data-reveal style="--i:2">
           <h3>Quero vender <em>mais colchões</em></h3>
-          <p>Seus dados vão só na mensagem do WhatsApp.</p>
+          <p>Seus dados ficam só com o time da Prizma.</p>
           <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required></div>
+          <div class="field"><label for="f-whats">Seu WhatsApp</label><input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="22" aria-describedby="f-whats-e" required><small class="field__e" id="f-whats-e">Digite o número com DDD.</small></div>
           <div class="row">
             <div class="field"><label for="f-loja">Nome da loja</label><input id="f-loja" name="loja" autocomplete="organization" placeholder="Ex.: Colchões Bom Sono" required></div>
             <div class="field"><label for="f-cidade">Cidade / UF</label><input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Uberaba / MG" required></div>
@@ -768,8 +781,9 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
               <option>Estou com uma agência, mas insatisfeito</option>
             </select>
           </div>
-          <button class="btn btn--hot" type="submit"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp-logo"/></svg>Quero meu diagnóstico</button>
-          <p class="form__alt"><span>Sem custo e sem compromisso.</span><a data-wa href="#">Prefere chamar direto no WhatsApp?</a></p>
+          <p class="form__err" id="formErr" role="alert" hidden>Não deu para enviar agora. Confira sua internet e tente de novo.</p>
+          <button class="btn btn--hot" type="submit"><span id="formBtn">Quero meu diagnóstico</span><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></button>
+          <p class="form__alt"><span>Sem custo e sem compromisso.</span></p>
         </form>
       </div>
     </div>
@@ -821,11 +835,8 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 </dialog>
 
 <script>
-/* TODO: número oficial de WhatsApp da Prizma (só dígitos, com 55 + DDD). */
-const WHATSAPP = "5500000000000";
-const WA_TEXT = "Olá! Tenho uma loja de colchões e quero vender mais com a Prizma.";
-const wa = text => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(WA_TEXT); a.target = "_blank"; a.rel = "noopener"; });
+/* link do Apps Script que grava os leads na planilha, aba "Leads LP" */
+const LEADS = "https://script.google.com/macros/s/AKfycbxYOKIjui-PePoPSwAo9gVSnbvZbrLP20LqeJD2_7ecOkiZxZ0WleUqWQ2QGn6aD_9r/exec";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
@@ -955,23 +966,53 @@ document.getElementById("checks").addEventListener("change", () => {
   document.getElementById("meterBtn").tabIndex = fit ? 0 : -1;
 });
 
-/* form -> WhatsApp with everything filled in */
-const form = document.getElementById("form");
-form.addEventListener("submit", e => {
+/* origem do anúncio: guarda os parâmetros da URL por 30 dias, caso a pessoa volte depois sem eles */
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const origem = (() => {
+  const q = Object.fromEntries([...new URLSearchParams(location.search)].map(([k, v]) => [k.toLowerCase(), v]));
+  if (Object.keys(q).some(k => /^utm_|clid$|^(ad|adset|campaign|campanha|conjunto|anuncio)/i.test(k))){
+    const o = {...q, url: location.href}; store("prizma_origem", {t: Date.now(), o}); return o;
+  }
+  const g = store("prizma_origem");
+  return g && Date.now() - g.t < 30 * 864e5 ? g.o : {url: location.href};
+})();
+
+/* lead -> planilha: fica guardado no navegador até a planilha confirmar; se a pessoa sair antes, reenvia na próxima visita */
+const fila = () => store("prizma_fila") || [];
+const tirar = id => store("prizma_fila", fila().filter(l => l.id !== id));
+const enviar = async lead => {
+  const corpo = JSON.stringify(lead), r = await fetch(LEADS, {method: "POST", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: corpo, signal: AbortSignal.timeout?.(25000)});
+  const j = await r.json(); if (!j.ok) throw new Error(j.erro);
+  tirar(lead.id);
+};
+fila().forEach(l => enviar(l).catch(() => {}));
+
+const form = document.getElementById("form"), formErr = document.getElementById("formErr"), formBtn = document.getElementById("formBtn");
+let atual = null;
+form.addEventListener("submit", async e => {
   e.preventDefault();
   let first = null;
   form.querySelectorAll("[required]").forEach(f => {
-    const bad = !f.value.trim(); f.closest(".field").classList.toggle("is-bad", bad);
+    const bad = !f.value.trim() || (f.type === "tel" && !/^\d{10,13}$/.test(f.value.replace(/\D/g, ""))); f.closest(".field").classList.toggle("is-bad", bad);
     f.setAttribute("aria-invalid", bad); if (bad && !first) first = f;
   });
   if (first){ first.focus(); return; }
-  const v = n => form.elements[n].value.trim();
-  const dores = boxes.filter(b => b.checked).map(b => "- " + b.labels[0].textContent.trim());
-  const msg = ["Olá! Quero meu diagnóstico gratuito com a Prizma.", "",
-    "Nome: " + v("nome"), "Loja: " + v("loja"), "Cidade: " + v("cidade"),
-    "Faturamento mensal: " + v("faturamento"), "Tráfego pago: " + v("trafego")]
-    .concat(dores.length ? ["", "O que marquei na página:"].concat(dores) : []).join("\n");
-  window.open(wa(msg), "_blank", "noopener");
+  const dados = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+  dados.marcou = boxes.filter(b => b.checked).map(b => b.labels[0].textContent.trim()).join(" | ");
+  const chave = JSON.stringify(dados);
+  if (atual?.chave !== chave){ /* mesma resposta reenviada mantém o ID, e a planilha não duplica */
+    if (atual) tirar(atual.lead.id);
+    atual = {chave, lead: {...dados, origem, ts: Date.now(), id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10)}};
+    store("prizma_fila", [...fila(), atual.lead].slice(-5));
+  }
+  const btn = form.querySelector("[type=submit]"); btn.disabled = true; formErr.hidden = true; formBtn.textContent = "Enviando...";
+  try { await enviar(atual.lead); }
+  catch { btn.disabled = false; formBtn.textContent = "Tentar de novo"; formErr.hidden = false; return; }
+  form.innerHTML = '<span class="form__ok"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg></span><h3 tabindex="-1">Recebemos, <em></em></h3><p></p>';
+  form.querySelector("em").textContent = dados.nome.split(/\s+/)[0] + "!";
+  form.querySelector("p").textContent = "Nosso time vai chamar você no WhatsApp " + dados.whatsapp + " para agendar sua sessão estratégica.";
+  form.classList.add("is-ok");
+  const h = form.querySelector("h3"); h.focus({preventScroll: true}); form.scrollIntoView({block: "center", behavior: reduce ? "auto" : "smooth"});
 });
 form.addEventListener("input", e => { const f = e.target.closest(".field"); if (f && e.target.value.trim()) f.classList.remove("is-bad"); });
 
