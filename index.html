@@ -837,6 +837,8 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 <script>
 /* link do Apps Script que grava os leads na planilha, aba "Leads LP" */
 const LEADS = "https://script.google.com/macros/s/AKfycbxYOKIjui-PePoPSwAo9gVSnbvZbrLP20LqeJD2_7ecOkiZxZ0WleUqWQ2QGn6aD_9r/exec";
+/* CRM S.I.A: o mesmo lead entra no funil. Ele ignora ID repetido, então reenviar não duplica */
+const SIA = "https://sia-iuf1.onrender.com/api/site/leads/73818fa698f523afccc43c5038381876aef0af55b49a25d9";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
@@ -981,7 +983,9 @@ const origem = (() => {
 const fila = () => store("prizma_fila") || [];
 const tirar = id => store("prizma_fila", fila().filter(l => l.id !== id));
 const enviar = async lead => {
-  const corpo = JSON.stringify(lead), r = await fetch(LEADS, {method: "POST", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: corpo, signal: AbortSignal.timeout?.(25000)});
+  const corpo = JSON.stringify(lead);
+  fetch(SIA, {method: "POST", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: corpo}).catch(() => {});
+  const r = await fetch(LEADS, {method: "POST", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: corpo, signal: AbortSignal.timeout?.(25000)});
   const j = await r.json(); if (!j.ok) throw new Error(j.erro);
   tirar(lead.id);
 };
