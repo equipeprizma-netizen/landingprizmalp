@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prizma Mídia · Venda mais colchões todo dia</title>
-<meta name="description" content="A 1ª e maior aceleradora para lojas de colchões da América Latina. +200 lojas, +R$100 milhões em vendas. Tráfego pago, funil e comercial feitos só para quem vende colchão.">
+<meta name="description" content="A 1ª e maior aceleradora para lojas de colchões da América Latina. +670 lojas, +R$60 milhões em vendas. Tráfego pago, funil e comercial feitos só para quem vende colchão.">
 <meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230c0a08%27/%3E%3Cpath d=%27M16 5 28 27H4Z%27 fill=%27none%27 stroke=%27%23f5a524%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <meta property="og:title" content="Prizma Mídia · Venda mais colchões e pare de depender de indicação">
-<meta property="og:description" content="+200 lojas de colchões atendidas. +R$100 milhões em vendas. 17 estados.">
+<meta property="og:description" content="+670 lojas de colchões atendidas. +R$60 milhões em vendas. 17 estados.">
 <meta property="og:image" content="assets/gabriel-fernandes.jpg">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +37,7 @@
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
   --gutter:clamp(16px,4vw,56px);
-  --section:clamp(72px,10vw,140px);
+  --section:clamp(50px,5.8vw,84px);
   --max:1320px;
   color-scheme:dark;
 }
@@ -59,6 +59,8 @@ p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}
 .kicker::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
+.kicker--ic::before{display:none}
+.kicker--ic .ic{font-size:1.35em}
 .h2{font-size:clamp(2.6rem,5.4vw,4.8rem)}
 .lead{font-size:clamp(1.1rem,1.4vw,1.3rem);color:var(--muted)}
 .lead strong{color:var(--text);font-weight:500}
@@ -155,7 +157,10 @@ main,header,footer{position:relative;z-index:2}
 .band__track span i{width:10px;height:10px;background:currentColor;transform:rotate(45deg);flex:none}
 .band--2{margin:0;background:var(--panel);color:var(--gold);border-block:1px solid var(--line);transform:rotate(1.2deg)}
 .band--2 .band__track{animation-direction:reverse;animation-duration:68s}
-.brands{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(24px,4vw,56px);max-width:var(--max);margin:clamp(44px,5vw,72px) auto 0;padding-inline:var(--gutter)}
+.strip{display:flex;flex-direction:column}
+.strip .brands{order:-1;width:100%}
+.strip .band:not(.band--2){margin-top:clamp(32px,3.4vw,48px)}
+.brands{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(24px,4vw,56px);max-width:var(--max);margin:clamp(24px,2.4vw,36px) auto 0;padding-inline:var(--gutter)}
 .brands__t{flex:none;font:600 1.1rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .brands__view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .brands__track{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none}
@@ -175,7 +180,7 @@ main,header,footer{position:relative;z-index:2}
 .js .split.is-in .w{opacity:1;transform:none}
 
 /* cases */
-.cases{padding:clamp(72px,8vw,112px) 0 var(--section);overflow-x:clip}
+.cases{padding:clamp(52px,6vw,88px) 0 var(--section);overflow-x:clip}
 .cases__top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
 .cases__top h2{margin-top:18px}
 .cases__top .lead{margin-top:24px;max-width:38ch}
@@ -197,7 +202,7 @@ main,header,footer{position:relative;z-index:2}
 @media (hover:hover) and (pointer:fine){.vid button:hover img{transform:scale(1.04);filter:none}.vid button:hover .vid__play{transform:scale(1.08);box-shadow:0 0 0 16px rgba(245,165,36,.22)}}
 .vid button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 
-.prints__head{margin-top:clamp(72px,9vw,120px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.prints__head{margin-top:clamp(48px,5.6vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .prints__head h3{font-size:clamp(2rem,3.4vw,3rem)}
 .prints__head p{color:var(--muted);max-width:44ch}
 .prints{list-style:none;margin:32px calc(50% - 50vw) 0;padding:6px max(var(--gutter),calc(50vw - var(--max)/2 + var(--gutter)));display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),calc(50vw - var(--max)/2 + var(--gutter)));scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
@@ -247,8 +252,8 @@ main,header,footer{position:relative;z-index:2}
 
 /* switch */
 .shift{padding:var(--section) 0}
-.shift__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:32px;margin-bottom:48px}
-.shift h2{max-width:13ch}
+.shift__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 32px;margin-bottom:36px}
+.shift h2{white-space:nowrap;font-size:clamp(2rem,4.5vw,4.4rem)}
 .toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);background:rgba(20,17,13,.7)}
 .toggle button{position:relative;z-index:1;border:0;background:none;color:var(--muted);height:48px;padding:0 24px;font:600 1.15rem/1 var(--display);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:color 300ms ease}
 .toggle button[aria-pressed="true"]{color:var(--ink)}
@@ -295,14 +300,14 @@ main,header,footer{position:relative;z-index:2}
 /* steps */
 .how{padding:var(--section) 0;position:relative}
 .how h2{max-width:15ch;margin-top:18px}
-.steps{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps{list-style:none;margin:clamp(36px,3.6vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .step{position:relative;padding:28px 28px 0 0}
 .step::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(245,165,36,.22));transform-origin:0 50%}
 .js .step::after{transform:scaleX(0);transition:transform 900ms var(--ease-in-out);transition-delay:calc(var(--i,0) * 260ms + 150ms)}
 .js .step.is-in::after{transform:none}
-.step:nth-child(1){margin-top:192px}
-.step:nth-child(2){margin-top:128px}
-.step:nth-child(3){margin-top:64px}
+.step:nth-child(1){margin-top:144px}
+.step:nth-child(2){margin-top:96px}
+.step:nth-child(3){margin-top:48px}
 .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
 .step h3{font-size:clamp(2rem,3vw,2.75rem)}
 .step p{margin-top:14px;color:var(--muted);max-width:28ch}
@@ -313,9 +318,6 @@ main,header,footer{position:relative;z-index:2}
 .num{padding:28px 24px 0 0}
 .num b{display:block;font:800 clamp(3.2rem,6.4vw,6rem)/.9 var(--display);color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .num span{display:block;margin-top:10px;font:600 1.2rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.04em}
-.nums__foot{margin-top:clamp(48px,6vw,72px)}
-.nums__foot p{max-width:52ch;color:var(--muted);font-size:1.15rem}
-.nums__foot p strong{color:var(--text);font-weight:500}
 
 /* checklist */
 .fit{padding:var(--section) 0}
@@ -452,12 +454,10 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   .hero__cta .btn,.dock .btn{width:100%;padding-inline:12px;font-size:clamp(1.15rem,5.6vw,1.4rem)}
   .hero__note{width:100%;text-align:center;font-size:.9rem}
   .ticks{display:none}
-  .strip{display:flex;flex-direction:column}
-  .strip .brands{order:-1;margin-top:0;margin-bottom:34px}
+  .strip .brands{margin-top:0}
   .brands{flex-direction:column;gap:14px;padding-inline:0;width:100%}
   .brands__view{width:100%;flex:none}
   .brands__track img{height:calc(var(--h) * .82)}
-  .band{margin-top:0}
   .vids{gap:10px}
   .vid__play{width:60px;height:60px;margin:-30px 0 0 -30px}
   .vid__cap{left:12px;right:12px;bottom:12px}
@@ -466,7 +466,9 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   .rail{width:100%;margin:4px 0 0}
   .rail__n{margin-right:auto}
   .cases__more .btn{width:100%}
-  .shift__head{margin-bottom:28px}
+  .shift__head{margin-bottom:24px;gap:24px}
+  .shift h2{font-size:min(10vw,3.4rem)}
+  .shift h2 em{display:block}
   .toggle{width:100%}
   .board__state{grid-template-columns:1fr;gap:24px}
   .steps{grid-template-columns:1fr}
@@ -506,7 +508,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
 <canvas id="prism" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
@@ -528,14 +530,14 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
       <div class="hero__copy">
         <p class="kicker" data-reveal>Atenção, dono de loja de colchões</p>
         <h1 data-reveal style="--i:1">Venda mais colchões todo dia e <em>pare de depender de indicação.</em></h1>
-        <p class="hero__sub lead" data-reveal style="--i:2"><span class="only-d">A Prizma é a 1ª e maior aceleradora de lojas de colchões da América Latina. <strong>+200 lojas e +R$100 milhões em vendas</strong> geradas com tráfego pago, funil e comercial feitos só para o seu mercado.</span><span class="only-m"><strong>+200 lojas e +R$100 milhões em vendas</strong> geradas só no mercado de colchões.</span></p>
+        <p class="hero__sub lead" data-reveal style="--i:2"><span class="only-d">A Prizma é a 1ª e maior aceleradora de lojas de colchões da América Latina. <strong>+670 lojas e +R$60 milhões em vendas</strong> geradas com tráfego pago, funil e comercial feitos só para o seu mercado.</span><span class="only-m"><strong>+670 lojas e +R$60 milhões em vendas</strong> geradas só no mercado de colchões.</span></p>
         <ul class="ticks" data-reveal style="--i:3">
           <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Marketing focado em venda, não em curtida</li>
           <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Especialistas só em lojas de colchões</li>
         </ul>
         <div class="hero__cta" data-reveal style="--i:4">
           <a class="btn btn--hot" href="#diagnostico">Quero vender mais colchões<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></a>
-          <p class="hero__note"><b>Sessão estratégica gratuita</b> · 45 a 60 min</p>
+          <p class="hero__note"><b>Diagnóstico gratuito</b> · 20 a 30 min</p>
         </div>
       </div>
       <div class="hero__person" id="person">
@@ -552,7 +554,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   </section>
 
   <div class="strip">
-    <div class="band" aria-hidden="true"><div class="band__track"><span>+200 lojas atendidas<i></i>+R$100 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+200 lojas atendidas<i></i>+R$100 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+200 lojas atendidas<i></i>+R$100 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+200 lojas atendidas<i></i>+R$100 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span></div></div>
+    <div class="band" aria-hidden="true"><div class="band__track"><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span></div></div>
 
   <!-- MARCAS -->
   <section class="brands" aria-label="Marcas que confiam na Prizma">
@@ -645,7 +647,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
             <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Cliente pronto para comprar chegando no seu comercial todo dia.</li>
             <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Faturamento previsível no fim do mês.</li>
             <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Sua loja virando a referência da região.</li>
-            <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Estratégia já validada em mais de 200 lojas de colchões.</li>
+            <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Estratégia já validada em mais de 670 lojas de colchões.</li>
           </ul>
         </div>
       </div>
@@ -654,23 +656,23 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 
   <div class="band band--2" aria-hidden="true"><div class="band__track"><span>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i></span><span>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i></span></div></div>
 
-  <!-- SESSÃO ESTRATÉGICA -->
+  <!-- DIAGNÓSTICO GRATUITO -->
   <section class="session" aria-labelledby="session-title">
     <div class="wrap">
       <div class="session__head">
         <div>
-          <p class="kicker" data-reveal>Sessão estratégica gratuita</p>
+          <p class="kicker kicker--ic" data-reveal><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-search"/></svg>Diagnóstico gratuito</p>
           <h2 id="session-title" class="h2" data-reveal style="--i:1">O que você leva em <em>uma única reunião.</em></h2>
         </div>
-        <p class="lead" data-reveal style="--i:2">De 45 a 60 minutos com o nosso time. <strong>Sem custo e sem compromisso.</strong> Você sai sabendo exatamente o que fazer para vender mais.</p>
+        <p class="lead" data-reveal style="--i:2">De 20 a 30 minutos com o nosso time. <strong>Sem custo e sem compromisso.</strong> Você sai sabendo exatamente o que fazer para vender mais.</p>
       </div>
       <ol class="cards">
         <li class="card" data-reveal><h3>Raio-X da <em>sua loja</em></h3><p>Uma análise 360° de como sua loja vende hoje: anúncios, presença digital, atendimento e comercial.</p></li>
         <li class="card" data-reveal style="--i:1"><h3>O gargalo que <em>trava suas vendas</em></h3><p>Mostramos onde você está perdendo venda e o que precisa mudar primeiro. Sem enrolação.</p></li>
-        <li class="card" data-reveal style="--i:2"><h3>Plano de ação <em>na mão</em></h3><p>O próximo passo claro para encher sua loja de cliente qualificado, baseado no que já funciona em +200 lojas.</p></li>
+        <li class="card" data-reveal style="--i:2"><h3>Plano de ação <em>na mão</em></h3><p>O próximo passo claro para encher sua loja de cliente qualificado, baseado no que já funciona em +670 lojas.</p></li>
       </ol>
       <div class="session__foot" data-reveal>
-        <a class="btn" href="#diagnostico">Quero minha sessão gratuita<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn" href="#diagnostico">Quero meu diagnóstico gratuito<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></a>
       </div>
     </div>
   </section>
@@ -694,13 +696,10 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
     <div class="wrap">
       <h2 id="nums-title" class="sr-only">A Prizma em números</h2>
       <div class="nums__grid" data-reveal>
-        <p class="num"><b data-count="200" data-prefix="+">+200</b><span>lojas de colchões atendidas</span></p>
-        <p class="num"><b data-count="100" data-prefix="+">+100</b><span>milhões em vendas para clientes</span></p>
+        <p class="num"><b data-count="670" data-prefix="+">+670</b><span>lojas de colchões atendidas</span></p>
+        <p class="num"><b data-count="60" data-prefix="+">+60</b><span>milhões em vendas para clientes</span></p>
         <p class="num"><b data-count="17">17</b><span>estados com lojas ativas</span></p>
         <p class="num"><b data-count="3" data-prefix="+">+3</b><span>anos só nesse mercado</span></p>
-      </div>
-      <div class="nums__foot" data-reveal>
-        <p><strong>A 1ª e maior aceleradora para lojas de colchões da América Latina.</strong> A gente não atende restaurante, clínica nem loja de roupa. Só quem vende colchão. É por isso que sabemos o que funciona.</p>
       </div>
     </div>
   </section>
@@ -734,7 +733,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
     <div class="manifesto__bg"><img src="assets/manifesto-showroom.jpg" alt="Fileiras de colchões apagados num showroom escuro e, à frente, um único colchão com faixa dourada iluminado" width="1920" height="1080" loading="lazy"></div>
     <div class="wrap">
       <h2 id="man-title" data-reveal>Não use sua loja de colchões <em>de cobaia.</em></h2>
-      <p data-reveal style="--i:2">Agência genérica aprende testando no seu caixa. <strong>Aqui, cada campanha nasce do que já funcionou em mais de 200 lojas.</strong></p>
+      <p data-reveal style="--i:2">Agência genérica aprende testando no seu caixa. <strong>Aqui, cada campanha nasce do que já funcionou em mais de 670 lojas.</strong></p>
     </div>
   </section>
 
@@ -749,7 +748,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
           <ol class="mini" data-reveal style="--i:3">
             <li><div><b>Preencha o formulário</b><span>Só o básico sobre você e sua loja.</span></div></li>
             <li><div><b>Nosso time chama você no WhatsApp</b><span>No número que você deixar no formulário.</span></div></li>
-            <li><div><b>Agende sua sessão estratégica</b><span>45 a 60 minutos para montar o plano da sua loja.</span></div></li>
+            <li><div><b>Agende seu diagnóstico</b><span>20 a 30 minutos para montar o plano da sua loja.</span></div></li>
           </ol>
         </div>
         <form class="form" id="form" novalidate data-reveal style="--i:2">
@@ -800,19 +799,15 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
         </details>
         <details class="qa">
           <summary>Já contratei agência e não deu certo. Por que agora seria diferente?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
-          <p class="qa__a">Porque agência genérica aprende testando no seu dinheiro. A Prizma só trabalha com loja de colchão: cada campanha parte do que já funcionou em mais de 200 lojas.</p>
+          <p class="qa__a">Porque agência genérica aprende testando no seu dinheiro. A Prizma só trabalha com loja de colchão: cada campanha parte do que já funcionou em mais de 670 lojas.</p>
         </details>
         <details class="qa">
-          <summary>Como funciona a sessão estratégica?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
-          <p class="qa__a">É uma reunião gratuita de 45 a 60 minutos com o nosso time. Fazemos uma análise 360° da sua loja, mostramos os gargalos que travam suas vendas e o plano para destravar.</p>
+          <summary>Como funciona o diagnóstico?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
+          <p class="qa__a">É uma reunião gratuita de 20 a 30 minutos com o nosso time. Fazemos uma análise 360° da sua loja, mostramos os gargalos que travam suas vendas e o plano para destravar.</p>
         </details>
         <details class="qa">
-          <summary>Vocês só atendem lojas de colchões?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
-          <p class="qa__a">Sim. É o único mercado em que trabalhamos, e é por isso que já sabemos o que funciona nele.</p>
-        </details>
-        <details class="qa">
-          <summary>Vocês atendem a minha cidade?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
-          <p class="qa__a">Já atuamos em 17 estados, com atendimento online. Preencha o formulário e confirme para a sua região.</p>
+          <summary>Vocês atendem na minha cidade?<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-plus"/></svg></summary>
+          <p class="qa__a">Atuamos de norte a sul do país. Hoje atuamos em mais de 17 estados, com atendimento online.</p>
         </details>
       </div>
     </div>
@@ -1014,7 +1009,7 @@ form.addEventListener("submit", async e => {
   catch { btn.disabled = false; formBtn.textContent = "Tentar de novo"; formErr.hidden = false; return; }
   form.innerHTML = '<span class="form__ok"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg></span><h3 tabindex="-1">Recebemos, <em></em></h3><p></p>';
   form.querySelector("em").textContent = dados.nome.split(/\s+/)[0] + "!";
-  form.querySelector("p").textContent = "Nosso time vai chamar você no WhatsApp " + dados.whatsapp + " para agendar sua sessão estratégica.";
+  form.querySelector("p").textContent = "Nosso time vai chamar você no WhatsApp " + dados.whatsapp + " para agendar seu diagnóstico.";
   form.classList.add("is-ok");
   const h = form.querySelector("h3"); h.focus({preventScroll: true}); form.scrollIntoView({block: "center", behavior: reduce ? "auto" : "smooth"});
 });
