@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prizma Mídia · Venda mais colchões todo dia</title>
-<meta name="description" content="A 1ª e maior aceleradora para lojas de colchões da América Latina. +670 lojas, +R$60 milhões em vendas. Tráfego pago, funil e comercial feitos só para quem vende colchão.">
+<meta name="description" content="A 1ª e maior aceleradora para lojas de colchões da América Latina. +670 lojas, +R$65 milhões em vendas. Tráfego pago, funil e comercial feitos só para quem vende colchão.">
 <meta name="theme-color" content="#0c0a08">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230c0a08%27/%3E%3Cpath d=%27M16 5 28 27H4Z%27 fill=%27none%27 stroke=%27%23f5a524%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <meta property="og:title" content="Prizma Mídia · Venda mais colchões e pare de depender de indicação">
-<meta property="og:description" content="+670 lojas de colchões atendidas. +R$60 milhões em vendas. 17 estados.">
+<meta property="og:description" content="+670 lojas de colchões atendidas. +R$65 milhões em vendas. 17 estados.">
 <meta property="og:image" content="assets/gabriel-fernandes.jpg">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,13 +122,8 @@ main,header,footer{position:relative;z-index:2}
 .hero__copy{align-self:center;padding:40px 0 72px;position:relative;z-index:2}
 .hero h1{font-size:clamp(3rem,5.6vw,5.6rem);line-height:.93;margin-top:22px}
 .hero__sub{margin-top:26px;max-width:44ch}
-.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
-.ticks li{display:flex;gap:12px;align-items:center;font:600 1.2rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.03em}
-.ticks .ic{color:var(--gold);font-size:22px}
 .hero__cta{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .only-m{display:none}
-.hero__note{font-size:.95rem;color:var(--dim)}
-.hero__note b{color:var(--muted);font-weight:500}
 .hero__person{position:relative;align-self:end;justify-self:center;height:min(calc(100dvh - 96px),860px,70vw);aspect-ratio:900/1270}
 .hero__glow{position:absolute;inset:4% -32% -4% -32%;background:radial-gradient(closest-side at 50% 46%,rgba(245,165,36,.34),rgba(245,165,36,.09) 55%,transparent 78%);pointer-events:none}
 .hero__tri{position:absolute;left:-8%;bottom:9%;width:116%;height:auto;overflow:visible;pointer-events:none}
@@ -152,14 +148,18 @@ main,header,footer{position:relative;z-index:2}
 
 /* marquee */
 .band{position:relative;z-index:3;margin-top:-28px;padding:18px 0;background:var(--gold);color:var(--ink);transform:rotate(-1.6deg);overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
-.band__track{display:flex;width:max-content;animation:marq 38s linear infinite}
-.band__track span{display:flex;align-items:center;gap:28px;padding-right:28px;font:800 clamp(1.3rem,2.2vw,1.9rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.band__track span i{width:10px;height:10px;background:currentColor;transform:rotate(45deg);flex:none}
-.band--2{margin:0;background:var(--panel);color:var(--gold);border-block:1px solid var(--line);transform:rotate(1.2deg)}
-.band--2 .band__track{animation-direction:reverse;animation-duration:68s}
+/* paradas: o par central fica no meio da tela e o resto completa até as bordas */
+.band__row{display:grid;grid-template-columns:1fr auto 1fr;--bg:28px}
+.band__row span{display:flex;align-items:center;gap:var(--bg);min-width:0;font:800 clamp(1.3rem,2.2vw,1.9rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.band__row span:first-child{justify-content:flex-end;padding-right:var(--bg)}
+.band__row span:last-child{padding-left:var(--bg)}
+.band__row i{width:10px;height:10px;background:currentColor;transform:rotate(45deg);flex:none}
+.band--2{background:var(--panel);color:var(--gold);border-block:1px solid var(--line);transform:rotate(.8deg)}
 .strip{display:flex;flex-direction:column}
 .strip .brands{order:-1;width:100%}
-.strip .band:not(.band--2){margin-top:clamp(32px,3.4vw,48px)}
+.strip .band{margin-top:clamp(32px,3.4vw,48px)}
+/* encosta na amarela sem cobrir as frases, em qualquer largura */
+.strip .band--2{z-index:2;margin-top:calc(2.1vw - 12px)}
 .brands{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(24px,4vw,56px);max-width:var(--max);margin:clamp(24px,2.4vw,36px) auto 0;padding-inline:var(--gutter)}
 .brands__t{flex:none;font:600 1.1rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .brands__view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
@@ -205,27 +205,24 @@ main,header,footer{position:relative;z-index:2}
 .prints__head{margin-top:clamp(48px,5.6vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .prints__head h3{font-size:clamp(2rem,3.4vw,3rem)}
 .prints__head p{color:var(--muted);max-width:44ch}
-.prints{list-style:none;margin:32px calc(50% - 50vw) 0;padding:6px max(var(--gutter),calc(50vw - var(--max)/2 + var(--gutter)));display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),calc(50vw - var(--max)/2 + var(--gutter)));scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.prints{list-style:none;margin:32px calc(50% - 50vw) 0;padding:6px max(var(--gutter),calc(50vw - var(--max)/2 + var(--gutter)));display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .prints::-webkit-scrollbar{display:none}
-.prints.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.prints.is-drag{cursor:grabbing;user-select:none}
 .prints.is-drag button{pointer-events:none}
-.print{flex:0 0 clamp(250px,78vw,292px);scroll-snap-align:start}
+.print{flex:0 0 clamp(250px,78vw,292px)}
 @media (min-width:768px){
-  .prints{--v:3;--g:clamp(12px,1.6vw,20px);margin-inline:0;padding-inline:0;scroll-padding-inline:0;gap:var(--g)}
+  .prints{--v:3;--g:clamp(12px,1.6vw,20px);margin-inline:0;padding-inline:0;gap:var(--g)}
   .print{flex-basis:calc((100% - (var(--v) - 1)*var(--g))/var(--v))}
 }
 @media (min-width:1200px){.prints{--v:4}}
 .js .prints .print{opacity:0;transform:translateX(64px);transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:calc(min(var(--n),5) * 70ms)}
 .js .prints.is-in .print{opacity:1;transform:none}
 .rail{display:flex;align-items:center;gap:12px;margin-left:auto}
-.rail__n{min-width:4ch;font:600 1.1rem/1 var(--display);letter-spacing:.08em;color:var(--dim);font-variant-numeric:tabular-nums}
-.rail__n b{color:var(--gold);font-weight:600}
 .rail button{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(20,17,13,.8);color:var(--gold);cursor:pointer;transition:background-color 200ms ease,color 200ms ease,opacity 200ms ease,transform 160ms var(--ease-out)}
 .rail button .ic{font-size:24px}
 .rail button:first-of-type .ic{transform:scaleX(-1)}
 .rail button:active{transform:scale(.94)}
-.rail button:disabled{opacity:.3;cursor:default}
-@media (hover:hover) and (pointer:fine){.rail button:not(:disabled):hover{background:var(--gold);color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.rail button:hover{background:var(--gold);color:var(--ink)}}
 .print button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;cursor:inherit;background:rgba(20,17,13,.8);border:1px solid var(--line-faint);transition:border-color 250ms ease,transform 400ms var(--ease-out)}
 .print__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b141a}
 .print__img img{width:100%;height:100%;object-fit:contain;transition:transform 900ms var(--ease-out)}
@@ -251,7 +248,7 @@ main,header,footer{position:relative;z-index:2}
 .lb__x .ic{font-size:22px}
 
 /* switch */
-.shift{padding:var(--section) 0}
+.shift{padding:0 0 var(--section)}
 .shift__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 32px;margin-bottom:36px}
 .shift h2{white-space:nowrap;font-size:clamp(2rem,4.5vw,4.4rem)}
 .toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);background:rgba(20,17,13,.7)}
@@ -446,29 +443,28 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   .tag b{font-size:1.05rem}
   .tag span{font-size:.75rem;margin-top:4px}
   .hero__copy{display:flex;flex-direction:column;margin-top:-30px;padding:0 0 30px}
-  .hero .kicker{font-size:.9rem;letter-spacing:.1em}
   .hero h1{font-size:clamp(2.2rem,10.9vw,3.5rem);margin-top:12px}
   .hero__sub{margin-top:14px;font-size:1.05rem;line-height:1.45}
   .only-d{display:none}.only-m{display:inline}
   .hero__cta{margin-top:20px;gap:12px}
   .hero__cta .btn,.dock .btn{width:100%;padding-inline:12px;font-size:clamp(1.15rem,5.6vw,1.4rem)}
-  .hero__note{width:100%;text-align:center;font-size:.9rem}
-  .ticks{display:none}
   .strip .brands{margin-top:0}
   .brands{flex-direction:column;gap:14px;padding-inline:0;width:100%}
   .brands__view{width:100%;flex:none}
   .brands__track img{height:calc(var(--h) * .82)}
+  .band{padding:15px 0}
+  .band__row{--bg:12px}
+  .band__row span{font-size:min(3.9vw,1.6rem)}
+  .band__row i{width:7px;height:7px}
   .vids{gap:10px}
   .vid__play{width:60px;height:60px;margin:-30px 0 0 -30px}
   .vid__cap{left:12px;right:12px;bottom:12px}
   .vid__cap b{font-size:1.4rem}
   .vid__cap span{font-size:.78rem}
-  .rail{width:100%;margin:4px 0 0}
-  .rail__n{margin-right:auto}
+  .rail{width:100%;margin:4px 0 0;justify-content:flex-end}
   .cases__more .btn{width:100%}
   .shift__head{margin-bottom:24px;gap:24px}
-  .shift h2{font-size:min(10vw,3.4rem)}
-  .shift h2 em{display:block}
+  .shift h2{font-size:calc((100vw - 2*var(--gutter))/16.2)}
   .toggle{width:100%}
   .board__state{grid-template-columns:1fr;gap:24px}
   .steps{grid-template-columns:1fr}
@@ -494,7 +490,6 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js [data-reveal]{transform:none;filter:none;transition:opacity 300ms ease}
-  .band__track{animation:none}
   .brands__track.is-live{animation:none}
   .fx--ring,.fx--halo::before,.fx--sheen::before,.btn--hot > .ic,.vid__play::before,.toggle.is-hint button[data-set="com"],.nav::after,.manifesto__bg img,.js .tag,.js .hero__tri .beam{animation:none}
   .fx--sheen,.vid__play::before{display:none}
@@ -508,7 +503,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-star" viewBox="0 0 256 256"><path d="M128.0,28.0 L155.0,98.8 L230.7,102.6 L171.7,150.2 L191.5,223.4 L128.0,182.0 L64.5,223.4 L84.3,150.2 L25.3,102.6 L101.0,98.8Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol></svg>
 <canvas id="prism" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
@@ -528,16 +523,10 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="kicker" data-reveal>Atenção, dono de loja de colchões</p>
-        <h1 data-reveal style="--i:1">Venda mais colchões todo dia e <em>pare de depender de indicação.</em></h1>
-        <p class="hero__sub lead" data-reveal style="--i:2"><span class="only-d">A Prizma é a 1ª e maior aceleradora de lojas de colchões da América Latina. <strong>+670 lojas e +R$60 milhões em vendas</strong> geradas com tráfego pago, funil e comercial feitos só para o seu mercado.</span><span class="only-m"><strong>+670 lojas e +R$60 milhões em vendas</strong> geradas só no mercado de colchões.</span></p>
-        <ul class="ticks" data-reveal style="--i:3">
-          <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Marketing focado em venda, não em curtida</li>
-          <li><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-check"/></svg>Especialistas só em lojas de colchões</li>
-        </ul>
-        <div class="hero__cta" data-reveal style="--i:4">
+        <h1 data-reveal>Venda mais colchões todo dia e <em>pare de depender de indicação.</em></h1>
+        <p class="hero__sub lead" data-reveal style="--i:1"><span class="only-d">A Prizma é a 1ª e maior aceleradora de lojas de colchões da América Latina. <strong>+670 lojas e +R$65 milhões gerados em vendas</strong> com tráfego pago, funil e comercial feitos só para o seu mercado.</span><span class="only-m"><strong>+670 lojas e +R$65 milhões gerados em vendas</strong> só no mercado de colchões.</span></p>
+        <div class="hero__cta" data-reveal style="--i:2">
           <a class="btn btn--hot" href="#diagnostico">Quero vender mais colchões<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></a>
-          <p class="hero__note"><b>Diagnóstico gratuito</b> · 20 a 30 min</p>
         </div>
       </div>
       <div class="hero__person" id="person">
@@ -547,14 +536,15 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
           <path class="t1" pathLength="100" d="M320 70 L588 528 L52 528 Z"/>
           <path class="beam" pathLength="100" d="M320 70 L588 528 L52 528 Z"/>
         </svg>
-        <div class="hero__cut"><img src="assets/gabriel-recorte.webp" alt="Gabriel Fernandes, CEO da Prizma Mídia, de terno azul-marinho e camisa branca" width="900" height="1736" fetchpriority="high"></div>
-        <p class="tag"><b>Gabriel Fernandes</b><span>CEO da Prizma</span></p>
+        <div class="hero__cut"><img src="assets/gabriel-recorte.webp" alt="GK, CEO da Prizma Mídia, de terno azul-marinho e camisa branca" width="900" height="1736" fetchpriority="high"></div>
+        <p class="tag"><b>GK</b><span>CEO da Prizma</span></p>
       </div>
     </div>
   </section>
 
   <div class="strip">
-    <div class="band" aria-hidden="true"><div class="band__track"><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$60 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span></div></div>
+    <div class="band" aria-hidden="true"><div class="band__row"><span>+670 lojas atendidas<i></i>+R$65 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões<i></i></span><span>+670 lojas atendidas<i></i>+R$65 milhões em vendas</span><span><i></i>17 estados<i></i>Só lojas de colchões<i></i>+670 lojas atendidas<i></i>+R$65 milhões em vendas</span></div></div>
+    <div class="band band--2" aria-hidden="true"><div class="band__row"><span>17 estados<i></i>Só lojas de colchões<i></i>+670 lojas atendidas<i></i>+R$65 milhões em vendas<i></i></span><span>17 estados<i></i>Só lojas de colchões</span><span><i></i>+670 lojas atendidas<i></i>+R$65 milhões em vendas<i></i>17 estados<i></i>Só lojas de colchões</span></div></div>
 
   <!-- MARCAS -->
   <section class="brands" aria-label="Marcas que confiam na Prizma">
@@ -574,7 +564,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
     <div class="wrap">
       <div class="cases__top">
         <div>
-          <p class="kicker" data-reveal>Cases de sucesso</p>
+          <p class="kicker kicker--ic" data-reveal><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-star"/></svg>Cases de sucesso</p>
           <h2 id="cases-title" class="h2" data-reveal style="--i:1">Não é promessa. <em>É print.</em></h2>
           <p class="lead" data-reveal style="--i:2">Lojista falando com a própria boca e venda confirmada no WhatsApp. <strong>É isso que acontece quando o marketing é feito para quem vende colchão.</strong></p>
           <a class="btn" href="#diagnostico" data-reveal style="--i:3">Quero resultados assim<svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></a>
@@ -600,7 +590,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
       <div class="prints__head" data-reveal>
         <h3>Venda confirmada <em>pelo próprio lojista.</em></h3>
         <p>Prints reais dos grupos de acompanhamento com nossos clientes. Arraste para o lado e toque para ampliar.</p>
-        <div class="rail" id="rail"><span class="rail__n" aria-hidden="true"><b>1</b>/8</span><button type="button" aria-label="Cases anteriores" disabled><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></button><button type="button" aria-label="Próximos cases"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></button></div>
+        <div class="rail" id="rail"><button type="button" aria-label="Cases anteriores"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></button><button type="button" aria-label="Próximos cases"><svg class="ic" aria-hidden="true" fill="currentColor"><use href="#i-arrow-right"/></svg></button></div>
       </div>
       <ul class="prints" id="prints" tabindex="0" aria-label="Prints de vendas" data-reveal>
         <li class="print" style="--n:0"><button type="button" data-src="https://prizmamidia.com/wp-content/uploads/2024/03/AnyConv.com__WhatsApp-Image-2024-03-13-at-10.00.03.webp" data-cap="Anjos Colchões e Sofás · Uberaba"><span class="print__img"><img src="https://prizmamidia.com/wp-content/uploads/2024/03/AnyConv.com__WhatsApp-Image-2024-03-13-at-10.00.03.webp" alt="Print do WhatsApp: vendas de janeiro da Anjos Colchões e Sofás de Uberaba, total de R$150.000, sendo R$30.442 confirmados dos anúncios" width="1080" height="783" loading="lazy"></span><span class="print__txt"><b>R$150 mil</b><span>em vendas no mês de janeiro, R$30,4 mil confirmados dos anúncios</span><small>Anjos Colchões e Sofás · Uberaba</small></span></button></li>
@@ -654,8 +644,6 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
     </div>
   </section>
 
-  <div class="band band--2" aria-hidden="true"><div class="band__track"><span>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i></span><span>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i>Anúncio que vira colchão vendido<i></i>Cliente pronto para comprar<i></i></span></div></div>
-
   <!-- DIAGNÓSTICO GRATUITO -->
   <section class="session" aria-labelledby="session-title">
     <div class="wrap">
@@ -697,7 +685,7 @@ footer{border-top:1px solid var(--line-faint);padding:32px 0 calc(32px + env(saf
       <h2 id="nums-title" class="sr-only">A Prizma em números</h2>
       <div class="nums__grid" data-reveal>
         <p class="num"><b data-count="670" data-prefix="+">+670</b><span>lojas de colchões atendidas</span></p>
-        <p class="num"><b data-count="60" data-prefix="+">+60</b><span>milhões em vendas para clientes</span></p>
+        <p class="num"><b data-count="65" data-prefix="+">+65</b><span>milhões em vendas para clientes</span></p>
         <p class="num"><b data-count="17">17</b><span>estados com lojas ativas</span></p>
         <p class="num"><b data-count="3" data-prefix="+">+3</b><span>anos só nesse mercado</span></p>
       </div>
@@ -895,32 +883,49 @@ document.querySelectorAll(".vid").forEach(v => v.querySelector("button").addEven
   v.replaceChildren(f);
 }));
 
-/* carrossel de cases: setas, contador e arrastar com o mouse (no toque é a rolagem nativa) */
-const rail = document.getElementById("prints"), [prev, next] = document.querySelectorAll("#rail button"), railN = document.querySelector("#rail b");
+/* cases: andam sozinhos em círculo; param com o mouse em cima, no toque, no foco do teclado e com um print aberto */
+const rail = document.getElementById("prints"), [prev, next] = document.querySelectorAll("#rail button"), total = rail.children.length;
+[...rail.children].forEach(li => {
+  const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.querySelector("button").tabIndex = -1; rail.append(c);
+});
 const stepW = () => rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-const maxX = () => rail.scrollWidth - rail.clientWidth;
-const syncRail = () => {
-  const x = rail.scrollLeft, end = x >= maxX() - 4;
-  prev.disabled = x < 4; next.disabled = end;
-  const n = rail.children.length, v = Math.max(1, Math.round(rail.clientWidth / stepW() - .2)), i = end ? n - v + 1 : Math.round(x / stepW()) + 1;
-  railN.textContent = v > 1 ? `${i} a ${i + v - 1}` : i;
-};
-const move = d => rail.scrollBy({left: d * stepW() * Math.max(1, Math.floor(rail.clientWidth / stepW() / 2)), behavior: reduce ? "auto" : "smooth"});
+const volta = () => rail.children[total].offsetLeft - rail.children[0].offsetLeft;
+/* as duas metades são iguais: pular uma volta inteira não aparece e sempre sobra print dos dois lados */
+const centrar = () => { const v = volta(), x = rail.scrollLeft; if (x < v * .5) rail.scrollLeft = x + v; else if (x >= v * 1.5) rail.scrollLeft = x - v; };
+let pausa = 0, sobre = false, toque = false, visivel = false, drag = null;
+const segura = ms => { pausa = Math.max(pausa, performance.now() + ms); };
+const move = d => { centrar(); segura(2500); rail.scrollTo({left: (Math.round(rail.scrollLeft / stepW()) + d) * stepW(), behavior: reduce ? "auto" : "smooth"}); };
 prev.addEventListener("click", () => move(-1)); next.addEventListener("click", () => move(1));
-rail.addEventListener("scroll", syncRail, {passive: true}); addEventListener("resize", syncRail); syncRail();
-let drag = null;
-rail.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) drag = {x: e.clientX, l: rail.scrollLeft, on: false}; });
+rail.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") sobre = true; });
+rail.addEventListener("pointerleave", () => { sobre = false; });
+rail.addEventListener("touchstart", () => { toque = true; }, {passive: true});
+["touchend", "touchcancel"].forEach(n => rail.addEventListener(n, () => { toque = false; segura(2000); }, {passive: true}));
+rail.addEventListener("wheel", () => segura(1500), {passive: true});
+rail.addEventListener("scroll", () => { if (performance.now() < pausa) segura(900); }, {passive: true});
+rail.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0){ centrar(); drag = {x: e.clientX, l: rail.scrollLeft, on: false}; } });
 addEventListener("pointermove", e => {
   if (!drag) return; const dx = e.clientX - drag.x;
   if (!drag.on && Math.abs(dx) > 6){ drag.on = true; rail.classList.add("is-drag"); }
   if (drag.on) rail.scrollLeft = drag.l - dx;
 });
-const drop = () => {
-  if (drag?.on){ const i = Math.round(rail.scrollLeft / stepW()); rail.scrollTo({left: Math.min(i * stepW(), maxX()), behavior: reduce ? "auto" : "smooth"}); setTimeout(() => rail.classList.remove("is-drag"), reduce ? 0 : 350); }
-  drag = null;
-};
+const drop = () => { if (drag?.on){ segura(1200); setTimeout(() => rail.classList.remove("is-drag"), 50); } drag = null; };
 addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
 rail.addEventListener("dragstart", e => e.preventDefault());
+rail.scrollLeft = volta();
+if (!reduce){
+  let antes = 0, pos = null, rodando = false;
+  const anda = t => {
+    if (!visivel){ pos = null; rodando = false; return; }
+    requestAnimationFrame(anda);
+    const dt = Math.min(t - antes, 50); antes = t;
+    if (sobre || toque || drag || t < pausa || document.querySelector("dialog[open]") || rail.matches(":focus-visible,:has(:focus-visible)")){ pos = null; return; }
+    if (pos === null){ centrar(); pos = rail.scrollLeft; }
+    pos += dt * .04; /* 40px por segundo */
+    if (pos >= volta() * 1.5) pos -= volta();
+    rail.scrollLeft = pos;
+  };
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel && !rodando){ rodando = true; requestAnimationFrame(anda); } }).observe(rail);
+}
 
 /* foco de luz nos cards (só mouse) */
 if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches){
